@@ -47,18 +47,19 @@ let
       "9.0";
 
   patchedSource = pkgs.runCommand "${pname}-patched-source-${version}" { } ''
-    cp -r ${src} $out
-    chmod -R 777 $out
+    cp -r ${src} src
+    chmod -R 777 src
+    export src=$PWD/src
 
     # Upstream only looks for GSSAPI and links it into core_DEPENDS when IOS is
     # set; enable the Kerberos/GSSAPI wrapper on every Apple platform so macOS
     # gets the same support as iOS.
-    sed -i 's/elseif(IOS)/elseif(APPLE)/g' $out/CMakeLists.txt
+    sed -i 's/elseif(IOS)/elseif(APPLE)/g' $src/CMakeLists.txt
 
     # libsmb2.h uses size_t, uint8_t and SMB2_GUID_SIZE (from smb2.h) without
     # including the headers that define them; prepend the missing includes so
     # consumers such as ffmpeg's libsmb2 protocol compile cleanly.
-    hdr=$out/include/smb2/libsmb2.h
+    hdr=$src/include/smb2/libsmb2.h
     if ! grep -q 'stddef.h' "$hdr"; then
       tmp=$(mktemp)
       {
@@ -70,6 +71,10 @@ let
       } > "$tmp"
       mv "$tmp" "$hdr"
     fi
+
+    cp -r $src $out
+    find $out -type d -exec chmod 755 {} +
+    find $out -type f -exec chmod 644 {} +
   '';
 
   # System libraries needed to resolve symbols from the static libsmb2.a
