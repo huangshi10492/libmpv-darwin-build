@@ -49,6 +49,7 @@ common_options = [
     '--enable-mbedtls', # tls support (mbedtls)
     '--enable-libbrotli', # http br content-encoding support
     '--enable-libzstd', # http zstd content-encoding support
+    '--enable-libsmb2',
     '--enable-version3',
     '--enable-safe-bitstream-reader',
     '--enable-stripping',
@@ -154,6 +155,7 @@ audio_default_options = [
     '--enable-protocol=http',
     '--enable-protocol=httpproxy',
     '--enable-protocol=https',
+    '--enable-protocol=libsmb2',
     '--enable-protocol=pipe',
     '--enable-protocol=rtmp',
     '--enable-protocol=rtmps',

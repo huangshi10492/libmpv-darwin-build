@@ -69,6 +69,11 @@
     url = "https://wrapdb.mesonbuild.com/v2/libpng_1.6.40-1/get_patch";
     sha256 = "bad558070e0a82faa5c0ae553bcd12d49021fc4b628f232a8e58c3fbd281aae1";
   };
+  libsmb2 = {
+    version = "6.0.0";
+    url = "https://github.com/sahlberg/libsmb2/archive/refs/tags/v6.0.0.tar.gz";
+    sha256 = "c65a7a2b7a6e967a4fd5b6168fca4f1f7d0362a3510767700609c770e3ead1e8";
+  };
   libvorbis = {
     version = "1.3.7";
     url = "https://github.com/xiph/vorbis/releases/download/v1.3.7/libvorbis-1.3.7.tar.gz";
